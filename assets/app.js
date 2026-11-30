@@ -82,7 +82,17 @@
       return searchMatches && filterMatches;
     });
 
-    scheduleGrid.replaceChildren(...filtered.map(createEventCard));
+    const upcoming = filtered
+      .filter(event => event.computedStatus === "upcoming")
+      .sort((a, b) => a.dateObj - b.dateObj);
+
+    const past = filtered
+      .filter(event => event.computedStatus !== "upcoming")
+      .sort((a, b) => b.dateObj - a.dateObj);
+
+    const ordered = [...upcoming, ...past];
+
+    scheduleGrid.replaceChildren(...ordered.map(createEventCard));
     emptyState.hidden = filtered.length > 0;
   }
 
@@ -153,7 +163,9 @@
   }
 
   function renderRecordings() {
-    const recordings = events.filter(event => event.youtubeUrl);
+    const recordings = events
+      .filter(event => event.youtubeUrl)
+      .sort((a, b) => b.dateObj - a.dateObj);
     recordingsGrid.replaceChildren(...recordings.map(event => {
       const card = document.createElement("article");
       card.className = "recording-card";
