@@ -275,7 +275,7 @@ window.HOWARD_COLLOQUIA = {
       "eventUrl": "",
       "registrationUrl": "",
       "speakerUrl": "",
-      "photoUrl": "assets/photos/conrad.jpg",
+      "photoUrl": "assets/photos/conrad.png",
       "youtubeUrl": "",
       "summaryPdf": "",
       "status": "",
