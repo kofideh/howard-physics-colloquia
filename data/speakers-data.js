@@ -248,6 +248,23 @@ window.HOWARD_COLLOQUIA = {
       "published": true
     },
     {
+      "date": "2027-01-20",
+      "speaker": "Nia Imara",
+      "institution": "UC Santa Cruz",
+      "title": "TBD",
+      "abstract": "Bio: Nia Imara is an American artist, astrophysicist, and activist born in Oakland, California. She is an assistant professor of astronomy and astrophysics at the University of California, Santa Cruz, and the author of the book Painting the Cosmos: How Art and Science Intersect to Reveal the Secrets of the Universe.",
+      "format": "",
+      "location": "Zoom",
+      "eventUrl": "",
+      "registrationUrl": "",
+      "speakerUrl": "",
+      "photoUrl": "assets/photos/nimara.jpg",
+      "youtubeUrl": "",
+      "summaryPdf": "",
+      "status": "scheduled",
+      "published": true
+    },
+    {
       "date": "2027-01-27",
       "speaker": "Christoph Simon",
       "institution": "University of Calgary",
@@ -268,8 +285,8 @@ window.HOWARD_COLLOQUIA = {
       "date": "2027-02-03",
       "speaker": "Brad R. Conrad",
       "institution": "NIST",
-      "title": "TBD",
-      "abstract": "Bio:Brad R. Conrad, Ph.D. is an Education and Workforce Development Manager at the National Institute of Standards and Technology (NIST) Office of Advanced Manufacturing (OAM), which also serves as the Advanced Manufacturing National Program Office for Manufacturing USA. Brad received a Ph.D. in Physics from the University of Maryland, College Park.",
+      "title": "Career Pathways: Careers and Skills in Industry",
+      "abstract": "Abstract: Physicists, astronomers, scientists, and engineers hone an extremely valuable set of skills that position them to succeed in an exceptionally wide variety of careers , graduate programs, and positions – especially in industry. We’ll go over in demand careers and associated skills within different technology areas including robotics, semiconductors, optoelectronics, additive manufacturing, and advanced manufacturing broadly. We’ll touch on the role of Machine Learning in physics careers and how you can start today on your maker, builder, and problem solver STEM career. Bio:Brad R. Conrad, Ph.D. is an Education and Workforce Development Manager at the National Institute of Standards and Technology (NIST) Office of Advanced Manufacturing (OAM), which also serves as the Advanced Manufacturing National Program Office for Manufacturing USA. Brad received a Ph.D. in Physics from the University of Maryland, College Park.",
       "format": "",
       "location": "In-Person",
       "eventUrl": "",
@@ -278,7 +295,7 @@ window.HOWARD_COLLOQUIA = {
       "photoUrl": "assets/photos/conrad.png",
       "youtubeUrl": "",
       "summaryPdf": "",
-      "status": "",
+      "status": "scheduled",
       "published": true
     },
     {
@@ -295,7 +312,7 @@ window.HOWARD_COLLOQUIA = {
       "photoUrl": "assets/photos/charitywoodrum.jpg",
       "youtubeUrl": "",
       "summaryPdf": "",
-      "status": "",
+      "status": "scheduled",
       "published": true
     },
     {
@@ -312,7 +329,7 @@ window.HOWARD_COLLOQUIA = {
       "photoUrl": "assets/photos/shamit-kachru.jpg",
       "youtubeUrl": "",
       "summaryPdf": "",
-      "status": "",
+      "status": "scheduled",
       "published": true
     },
     {
@@ -329,24 +346,7 @@ window.HOWARD_COLLOQUIA = {
       "photoUrl": "assets/photos/BeckaPhillipson.jpeg",
       "youtubeUrl": "",
       "summaryPdf": "",
-      "status": "",
-      "published": true
-    },
-    {
-      "date": "2027-04-17",
-      "speaker": "Nia Imara",
-      "institution": "UC Santa Cruz",
-      "title": "TBD",
-      "abstract": "Bio: Nia Imara is an American artist, astrophysicist, and activist born in Oakland, California. She is an assistant professor of astronomy and astrophysics at the University of California, Santa Cruz, and the author of the book Painting the Cosmos: How Art and Science Intersect to Reveal the Secrets of the Universe.",
-      "format": "",
-      "location": "Zoom",
-      "eventUrl": "",
-      "registrationUrl": "",
-      "speakerUrl": "",
-      "photoUrl": "assets/photos/nimara.jpg",
-      "youtubeUrl": "",
-      "summaryPdf": "",
-      "status": "",
+      "status": "scheduled",
       "published": true
     }
   ]
