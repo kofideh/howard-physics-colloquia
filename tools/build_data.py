@@ -12,7 +12,7 @@ INPUT = ROOT / "data" / "speakers.csv"
 OUTPUT = ROOT / "data" / "speakers-data.js"
 
 SERIES = {
-    "semester": "Fall 2026",
+    "semester": "Spring 2027",
     "time": "3:00–4:00 PM ET",
     "startTime": "15:00",
     "endTime": "16:00",
@@ -22,6 +22,7 @@ SERIES = {
 
 FIELD_MAP = {
     "event_url": "eventUrl",
+    "virtual_url": "virtualUrl",
     "registration_url": "registrationUrl",
     "speaker_url": "speakerUrl",
     "photo_url": "photoUrl",
@@ -101,7 +102,7 @@ def main() -> None:
                     event[key] = date
                 elif key == "published":
                     event[key] = parse_bool(value)
-                else:
+                elif key != "virtualUrl" or value:
                     event[key] = value
             events.append(event)
 

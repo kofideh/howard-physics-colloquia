@@ -2,6 +2,10 @@
   "use strict";
 
   const data = window.HOWARD_COLLOQUIA || { series: {}, events: [] };
+  const easternClock = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  });
   const events = (data.events || [])
     .filter(event => event.published !== false)
     .map(normalizeEvent)
@@ -33,9 +37,7 @@
   function normalizeEvent(event) {
     const dateObj = parseLocalDate(event.date);
     const now = new Date();
-    const endOfEvent = new Date(dateObj);
-    const [endHour, endMinute] = parseClock(event.endTime || data.series.endTime || "16:00");
-    endOfEvent.setHours(endHour, endMinute, 0, 0);
+    const endOfEvent = easternDateTime(event.date, event.endTime || data.series.endTime || "16:00");
 
     let computedStatus = (event.status || "scheduled").toLowerCase();
     if (!["cancelled", "open", "reserved"].includes(computedStatus)) {
@@ -55,6 +57,11 @@
   function renderNextEvent() {
     const target = document.querySelector("#next-event");
     const next = events.find(event => event.computedStatus === "upcoming" && event.speaker);
+    const virtualLink = document.querySelector("#hero-virtual-link");
+    const joinUrl = publicVirtualUrl(next);
+    virtualLink.hidden = !joinUrl;
+    if (joinUrl) virtualLink.href = joinUrl;
+    else virtualLink.removeAttribute("href");
     if (!next) {
       target.innerHTML = '<p class="next-label">Next colloquium</p><h2>Schedule forthcoming</h2><p class="next-institution">Please check back for the next announced speaker.</p>';
       return;
@@ -67,6 +74,15 @@
       <p class="next-institution">${escapeHtml(next.institution || "")}</p>
       <button class="button button-primary" type="button" data-next-details>View event details</button>`;
     target.querySelector("[data-next-details]").addEventListener("click", () => openDialog(next));
+  }
+
+  function publicVirtualUrl(event) {
+    try {
+      const url = new URL(event?.virtualUrl);
+      return url.protocol === "https:" ? url.href : "";
+    } catch {
+      return "";
+    }
   }
 
   function renderSchedule() {
@@ -138,6 +154,10 @@
     node.querySelector(".event-institution").textContent = event.institution || event.location;
 
     const actions = node.querySelector(".event-actions");
+    const joinUrl = publicVirtualUrl(event);
+    if (joinUrl && event.computedStatus === "upcoming") {
+      actions.append(makeLink("Virtual link", joinUrl, "button-secondary"));
+    }
     const details = makeButton("Details", "button-secondary", () => openDialog(event));
     actions.append(details);
     if (event.youtubeUrl) {
@@ -208,6 +228,10 @@
         makeLink("Read talk summary", event.summaryPdf, "button-secondary")
       );
     }
+    const joinUrl = publicVirtualUrl(event);
+    if (joinUrl && event.computedStatus === "upcoming") {
+      actions.append(makeLink("Virtual link", joinUrl, "button-secondary"));
+    }
     if (event.speakerUrl) actions.append(makeLink("Speaker profile", event.speakerUrl, "button-secondary"));
     if (event.eventUrl) actions.append(makeLink("Official event page", event.eventUrl, "button-ghost"));
     if (event.computedStatus === "upcoming" && event.speaker) actions.append(makeButton("Add to calendar", "button-ghost", () => downloadIcs(event)));
@@ -240,11 +264,11 @@
   }
 
   function downloadIcs(event) {
-    const start = localDateTime(event.date, event.startTime || data.series.startTime || "15:00");
-    const end = localDateTime(event.date, event.endTime || data.series.endTime || "16:00");
+    const start = easternDateTime(event.date, event.startTime || data.series.startTime || "15:00");
+    const end = easternDateTime(event.date, event.endTime || data.series.endTime || "16:00");
     const stamp = formatIcsDate(new Date());
     const uid = `${event.date}-${slugify(event.speaker || "colloquium")}@physics.howard.edu`;
-    const description = [event.abstract, event.eventUrl].filter(Boolean).join("\n\n");
+    const description = [event.abstract, publicVirtualUrl(event), event.eventUrl].filter(Boolean).join("\n\n");
     const content = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
@@ -311,10 +335,18 @@
     return value.split(":").map(Number);
   }
 
-  function localDateTime(date, time) {
+  function easternDateTime(date, time) {
     const [year, month, day] = date.split("-").map(Number);
     const [hour, minute] = parseClock(time);
-    return new Date(year, month - 1, day, hour, minute, 0);
+    const wallTime = Date.UTC(year, month - 1, day, hour, minute);
+    let utc = wallTime;
+    for (let i = 0; i < 3; i++) {
+      const parts = Object.fromEntries(easternClock.formatToParts(utc).map(({ type, value }) => [type, Number(value)]));
+      const actual = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute);
+      if (actual === wallTime) return new Date(utc);
+      utc += wallTime - actual;
+    }
+    throw new RangeError("Invalid Eastern colloquium time");
   }
 
   function splitDate(date) {
@@ -350,8 +382,7 @@
   }
 
   function formatIcsDate(date) {
-    const pad = value => String(value).padStart(2, "0");
-    return `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}T${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`;
+    return date.toISOString().replace(/[-:]|\.\d{3}/g, "");
   }
 
   function escapeIcs(value) {

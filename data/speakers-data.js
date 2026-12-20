@@ -1,7 +1,7 @@
 /* Generated from data/speakers.csv. Do not put private email addresses here. */
 window.HOWARD_COLLOQUIA = {
   "series": {
-    "semester": "Fall 2026",
+    "semester": "Spring 2027",
     "time": "3:00–4:00 PM ET",
     "startTime": "15:00",
     "endTime": "16:00",
@@ -299,6 +299,23 @@ window.HOWARD_COLLOQUIA = {
       "published": true
     },
     {
+      "date": "2027-02-10",
+      "speaker": "Sohrab Rahvar",
+      "institution": "Sharif University of Technology",
+      "title": "The 5000-Year Civilization Lifespan Study",
+      "abstract": "",
+      "format": "",
+      "location": "Zoom",
+      "eventUrl": "",
+      "registrationUrl": "",
+      "speakerUrl": "",
+      "photoUrl": "",
+      "youtubeUrl": "",
+      "summaryPdf": "",
+      "status": "scheduled",
+      "published": true
+    },
+    {
       "date": "2027-02-17",
       "speaker": "Charity Woodrum",
       "institution": "NASA's Goddard Space Flight Center",
@@ -344,6 +361,23 @@ window.HOWARD_COLLOQUIA = {
       "registrationUrl": "",
       "speakerUrl": "",
       "photoUrl": "assets/photos/BeckaPhillipson.jpeg",
+      "youtubeUrl": "",
+      "summaryPdf": "",
+      "status": "scheduled",
+      "published": true
+    },
+    {
+      "date": "2027-03-17",
+      "speaker": "Daniel Gant",
+      "institution": "",
+      "title": "Trainee Seminar",
+      "abstract": "",
+      "format": "Format to be announced",
+      "location": "Location to be announced",
+      "eventUrl": "",
+      "registrationUrl": "",
+      "speakerUrl": "",
+      "photoUrl": "",
       "youtubeUrl": "",
       "summaryPdf": "",
       "status": "scheduled",
